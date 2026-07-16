@@ -18,4 +18,4 @@ class RechargeForm(forms.Form):
 class TransactionForm(forms.ModelForm):
     class Meta:
         model=RFIDCardLog
-        fields=['user', 'rfid_card', 'start_latitude', 'start_longitude', 'end_latitude', 'end_longitude']
+        exclude=['user','rfid_card'] # automatically set

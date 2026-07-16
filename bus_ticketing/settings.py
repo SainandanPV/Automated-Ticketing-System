@@ -23,10 +23,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-)in6(v_*cx892$q2t!okgv29y$4_#=-s(@9zefx7m39fox4xl-"
 
+
+GOOGLE_MAPS_API_KEY='AIzaSyBtOUAH8tyxMwEGLMxmRPoYBhGRS3zaOlc'
+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['automated-ticketing-system-1.onrender.com']
+ALLOWED_HOSTS = ['automated-ticketing-system-1.onrender.com','127.0.0.1']
 
 
 
@@ -86,10 +89,21 @@ WSGI_APPLICATION = "bus_ticketing.wsgi.application"
 #         "PORT": "5432",
 #     }
 # }
-import dj_database_url
+# import dj_database_url
+# import os
+# DATABASES = {
+#     'default':dj_database_url.parse(os.environ.get('DATABASE_URL'))
+# }
+
 import os
+import dj_database_url
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
 DATABASES = {
-    'default':dj_database_url.parse(os.environ.get('DATABASE_URL'))
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
 }
 
 
